@@ -186,13 +186,6 @@ kbd{background:rgba(205,116,87,.2);border:1px solid var(--line);border-radius:6p
   background:linear-gradient(135deg,var(--terra),var(--orange));
   border-color:#fff;color:#fff;box-shadow:0 4px 14px rgba(221,81,23,.4);
 }
-.open-live{
-  font-size:.75rem;font-weight:700;color:#fff;text-decoration:none;
-  background:rgba(221,81,23,.28);border:1px solid var(--clay);
-  padding:7px 11px;border-radius:99px;white-space:nowrap;flex-shrink:0;
-  transition:background .2s;
-}
-.open-live:hover{background:var(--orange)}
 .frame-wrap{position:relative;width:100%;height:70vh;min-height:500px;background:#090605;overflow:hidden}
 .frame-wrap iframe{width:100%;height:100%;border:0;display:block;background:#0b0709}
 .frame-loader{
@@ -228,7 +221,6 @@ kbd{background:rgba(205,116,87,.2);border:1px solid var(--line);border-radius:6p
   .node small{display:none}.node{min-width:0}.dot{width:34px;height:34px}
   .theme-bar{padding:8px}
   .theme-pill{padding:6px 11px;font-size:.76rem}
-  .open-live{padding:6px 9px;font-size:.72rem}
   .frame-wrap{height:72vh;min-height:480px}
   .hint{display:none}
 }
@@ -299,7 +291,6 @@ kbd{background:rgba(205,116,87,.2);border:1px solid var(--line);border-radius:6p
     <div class="viewport stag" style="--i:1">
       <div class="theme-bar">
         <div class="theme-switcher" id="themeSwitcher" role="tablist" aria-label="Switch website theme"></div>
-        <a class="open-live" id="tplExternal" target="_blank" rel="noopener">Full ↗</a>
       </div>
       <div class="frame-wrap">
         <iframe id="tplFrame" title="Live Storefront Template Preview" loading="eager"></iframe>
@@ -506,8 +497,6 @@ function renderTemplate(){
   const liveUrl = getTemplateUrl(t.file);
   const loadKey = `${folder}/${t.file}`;
 
-  $("tplExternal").href = liveUrl;
-
   $("themeSwitcher").innerHTML = TEMPLATES.map((item, i) =>
     `<button type="button" role="tab" aria-selected="${i === idx}" class="theme-pill ${i === idx ? "on" : ""}" onclick="selectTemplate(${i})">${esc(item.short)}</button>`
   ).join("");
@@ -524,7 +513,7 @@ function renderTemplate(){
     });
     loadTimer = setTimeout(() => {
       $("loaderText").textContent = "Taking longer than expected or page not found";
-      $("loaderSub").textContent = `Verify ${folder}/${t.file} is published in echodemo, or tap Full ↗.`;
+      $("loaderSub").textContent = `Verify ${folder}/${t.file} is published in echodemo.`;
     }, 6000);
   }
 }
