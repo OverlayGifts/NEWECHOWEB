@@ -294,7 +294,7 @@ kbd{background:rgba(205,116,87,.2);border:1px solid var(--line);border-radius:6p
 
   <section class="step" id="step-5">
     <div class="stag" style="--i:0;margin-bottom:12px">
-      <button class="btn btn-primary" id="finishBtn" onclick="finishSetup()">Select template &amp; finish ✓</button>
+      <button class="btn btn-primary" id="finishBtn" onclick="finishSetup()">Select theme &amp; finish ✓</button>
     </div>
     <div class="viewport stag" style="--i:1">
       <div class="theme-bar">
@@ -538,7 +538,7 @@ async function finishSetup(){
   $("summaryBox").innerHTML=rows.map((r,i)=>`<div class="row" style="--i:${i}"><span>${r[0]}</span><strong>${esc(r[1])}</strong></div>`).join("");
   const b=$("syncStatusBadge");
   if(!synced){b.textContent="● Sync retry needed — check network";b.classList.add("warn");}
-  btn.disabled=false; btn.textContent="Select template & finish ✓";
+  btn.disabled=false; btn.textContent="Select theme & finish ✓";
   goToStep(6);
 }
 
