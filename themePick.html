@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Storefront Theme Gallery</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#150503; --maroon:#811A0E; --rust:#AF2E0F; --terra:#C33D16; --orange:#DD5117; --clay:#CD7457;
+  --line:rgba(205,116,87,.32); --text:#fff6f3; --muted:#e3b8aa; --glass:rgba(34,10,6,.62);
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  min-height:100vh;background:var(--bg);color:var(--text);
+  font-family:Manrope,-apple-system,"Segoe UI",Roboto,sans-serif;
+  display:flex;align-items:center;justify-content:center;padding:24px 16px;overflow-x:hidden;
+}
+h1{font-family:Fraunces,Georgia,serif}
+
+/* ---------- living background ---------- */
+.aurora{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.blob{position:absolute;border-radius:50%;filter:blur(90px);opacity:.55;animation:drift 18s ease-in-out infinite alternate}
+.b1{width:520px;height:520px;background:var(--maroon);top:-140px;right:-120px}
+.b2{width:440px;height:440px;background:var(--orange);bottom:-180px;left:-120px;opacity:.32;animation-duration:23s}
+.b3{width:300px;height:300px;background:var(--clay);top:40%;left:45%;opacity:.16;animation-duration:27s}
+@keyframes drift{to{transform:translate(70px,50px) scale(1.18)}}
+#spark{position:fixed;inset:0;z-index:1;pointer-events:none}
+
+/* ---------- shell ---------- */
+.shell{
+  position:relative;z-index:2;width:100%;max-width:920px;background:var(--glass);
+  border:1px solid var(--line);border-radius:28px;padding:32px;
+  box-shadow:0 30px 80px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.07);
+  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+  animation:rise .85s var(--ease) both;
+  transition:max-width .4s var(--ease),padding .4s var(--ease);
+}
+.shell.preview-mode{
+  max-width:1180px;
+  padding:20px;
+}
+.shell::before{
+  content:"";position:absolute;inset:-1px;border-radius:29px;padding:1px;z-index:-1;
+  background:conic-gradient(from var(--a,0deg),transparent 0 70%,var(--orange),transparent);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;mask-composite:exclude;animation:spin 7s linear infinite;
+}
+@property --a{syntax:"<angle>";inherits:false;initial-value:0deg}
+@keyframes spin{to{--a:360deg}}
+@keyframes rise{from{opacity:0;transform:translateY(30px) scale(.97)}}
+
+/* ---------- views ---------- */
+.view{display:none}
+.view.active{display:block;animation:viewIn .48s var(--ease) both}
+@keyframes viewIn{from{opacity:0;transform:translateY(14px)}}
+
+.hero-head{margin-bottom:24px}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:6px;font-size:.74rem;font-weight:700;
+  letter-spacing:.08em;text-transform:uppercase;color:var(--clay);
+  background:rgba(205,116,87,.14);border:1px solid var(--line);
+  padding:5px 12px;border-radius:99px;margin-bottom:12px;
+}
+h1{font-size:clamp(1.65rem,4.2vw,2.25rem);font-weight:800;line-height:1.12;letter-spacing:-.5px;margin-bottom:8px}
+.subtitle{color:var(--muted);font-size:.96rem;line-height:1.55;max-width:56ch}
+
+/* ---------- category buttons grid ---------- */
+.cat-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(215px,1fr));
+  gap:14px;
+  perspective:900px;
+}
+.cat-btn{
+  position:relative;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:12px;
+  width:100%;padding:16px 18px;border-radius:18px;border:1px solid var(--line);
+  background:rgba(25,7,4,.66);color:var(--text);font:inherit;text-align:left;cursor:pointer;
+  transition:transform .25s var(--ease),background .25s,border-color .25s,box-shadow .25s;
+  animation:pop .55s var(--ease) both;animation-delay:calc(var(--i,0)*45ms + 80ms);
+}
+@keyframes pop{from{opacity:0;transform:translateY(14px)}}
+.cat-btn:hover{
+  border-color:#fff;
+  background:linear-gradient(135deg,rgba(175,46,15,.48),rgba(221,81,23,.28));
+  transform:translateY(-3px) rotateX(3deg);
+  box-shadow:0 14px 30px rgba(221,81,23,.28);
+}
+.cat-btn:active{transform:translateY(0) scale(.98)}
+.cat-btn:focus-visible,.theme-pill:focus-visible,.back-btn:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.cat-left{display:flex;align-items:center;gap:12px;min-width:0}
+.cat-ic{
+  width:44px;height:44px;border-radius:13px;flex-shrink:0;
+  background:rgba(205,116,87,.18);display:grid;place-items:center;font-size:1.35rem;
+  transition:transform .35s var(--ease),background .25s;
+}
+.cat-btn:hover .cat-ic{transform:scale(1.12) rotate(-6deg);background:rgba(255,255,255,.2)}
+.cat-info{min-width:0}
+.cat-info b{display:block;font-size:.84rem;letter-spacing:.3px;line-height:1.25}
+.cat-info span{display:block;font-size:.73rem;color:var(--muted);margin-top:3px}
+.cat-arrow{
+  font-size:1rem;color:var(--clay);flex-shrink:0;
+  transition:transform .25s var(--ease),color .25s;
+}
+.cat-btn:hover .cat-arrow{transform:translateX(4px);color:#fff}
+
+/* ---------- theme showcase view ---------- */
+.showcase-top{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  margin-bottom:14px;
+}
+.back-btn{
+  position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:8px;
+  padding:10px 18px;border-radius:12px;border:1px solid var(--line);
+  background:rgba(205,116,87,.14);color:#fff;font:inherit;font-size:.88rem;font-weight:700;
+  cursor:pointer;transition:background .22s,transform .22s var(--ease);
+}
+.back-btn:hover{background:rgba(205,116,87,.26);transform:translateX(-2px)}
+.active-cat-badge{
+  display:inline-flex;align-items:center;gap:10px;
+  padding:8px 16px;border-radius:99px;border:1px solid var(--line);
+  background:rgba(20,5,3,.72);font-size:.88rem;font-weight:700;letter-spacing:.3px;
+}
+
+.viewport{
+  width:100%;border-radius:20px;border:1px solid var(--line);
+  background:#0b0709;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.45);
+}
+.theme-bar{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:10px 14px;background:#240805;border-bottom:1px solid var(--line);
+}
+.theme-switcher{
+  display:flex;align-items:center;gap:8px;overflow-x:auto;scrollbar-width:none;
+  -webkit-overflow-scrolling:touch;
+}
+.theme-switcher::-webkit-scrollbar{display:none}
+.theme-pill{
+  position:relative;overflow:hidden;flex:0 0 auto;padding:8px 18px;border-radius:99px;
+  border:1px solid var(--line);background:rgba(205,116,87,.12);color:var(--muted);
+  font:inherit;font-size:.84rem;font-weight:700;cursor:pointer;
+  transition:all .22s var(--ease);white-space:nowrap;
+}
+.theme-pill:hover{background:rgba(205,116,87,.26);color:#fff}
+.theme-pill.on{
+  background:linear-gradient(135deg,var(--terra),var(--orange));
+  border-color:#fff;color:#fff;box-shadow:0 4px 16px rgba(221,81,23,.45);
+}
+
+.frame-wrap{position:relative;width:100%;height:76vh;min-height:520px;background:#090605;overflow:hidden}
+.frame-wrap iframe{width:100%;height:100%;border:0;display:block;background:#0b0709}
+.frame-loader{
+  position:absolute;inset:0;display:flex;flex-direction:column;gap:8px;align-items:center;justify-content:center;
+  background:rgba(11,7,9,.85);font-size:.88rem;font-weight:600;color:var(--clay);letter-spacing:.03em;
+  opacity:0;pointer-events:none;transition:opacity .25s;text-align:center;padding:16px;
+}
+.frame-loader.show{opacity:1;pointer-events:auto}
+.frame-loader small{color:var(--muted);font-weight:400;font-size:.78rem;max-width:340px}
+.frame-loader button{
+  margin-top:6px;padding:8px 16px;border-radius:10px;border:1px solid var(--clay);
+  background:var(--rust);color:#fff;font:inherit;font-size:.8rem;font-weight:700;cursor:pointer;
+}
+
+.ripple{position:absolute;border-radius:50%;background:rgba(255,255,255,.4);transform:scale(0);animation:rip .6s ease-out forwards;pointer-events:none}
+@keyframes rip{to{transform:scale(4);opacity:0}}
+
+@media(max-width:620px){
+  body{padding:12px 8px}
+  .shell{padding:20px 14px;border-radius:22px}
+  .shell.preview-mode{padding:12px 10px;border-radius:18px}
+  .cat-grid{grid-template-columns:1fr 1fr;gap:10px}
+  .cat-btn{padding:12px;border-radius:14px}
+  .cat-ic{width:36px;height:36px;font-size:1.15rem}
+  .cat-info b{font-size:.76rem}
+  .theme-bar{padding:8px 10px}
+  .theme-pill{padding:7px 13px;font-size:.78rem}
+  .frame-wrap{height:76vh;min-height:480px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div class="aurora"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
+<canvas id="spark"></canvas>
+
+<main class="shell" id="shell">
+  <!-- View 1: All Categories -->
+  <section class="view active" id="view-categories">
+    <div class="hero-head">
+      <div class="eyebrow">Live Storefront Themes</div>
+      <h1>Choose a category</h1>
+      <p class="subtitle">Tap any category below to explore and switch between its 5 live storefront themes.</p>
+    </div>
+    <div class="cat-grid" id="categoryGrid"></div>
+  </section>
+
+  <!-- View 2: Category Themes Preview -->
+  <section class="view" id="view-themes">
+    <div class="showcase-top">
+      <button type="button" class="back-btn" onclick="showCategories()">← Categories</button>
+      <div class="active-cat-badge" id="activeCatBadge"></div>
+    </div>
+    <div class="viewport">
+      <div class="theme-bar">
+        <div class="theme-switcher" id="themeSwitcher" role="tablist" aria-label="Switch website theme"></div>
+      </div>
+      <div class="frame-wrap">
+        <iframe id="tplFrame" title="Live Storefront Theme Preview" loading="eager"></iframe>
+        <div class="frame-loader show" id="frameLoader">
+          <div id="loaderText">Loading live theme…</div>
+          <small id="loaderSub">Fetching storefront preview</small>
+          <button type="button" onclick="forceReloadFrame()">Reload Preview</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+const REPO_BASE_URL = "https://overlaygifts.github.io/echodemo/";
+
+const CATEGORIES = [
+  { name: "BEAUTY SALOON", icon: "💇‍♀️", folder: "BEAUTY SALOON" },
+  { name: "CUSTOMISED GIFTS", icon: "🎁", folder: "CUSTOMISED GIFTS" },
+  { name: "EYEWEAR", icon: "🕶️", folder: "EYEWEAR" },
+  { name: "FOOTWEAR", icon: "👟", folder: "FOOTWEAR" },
+  { name: "FURNITURE", icon: "🛋️", folder: "FURNITURE" },
+  { name: "HOME APPLIANCES", icon: "🔌", folder: "HOME APPLIANCES" },
+  { name: "KIDS COLLECTIONS", icon: "🧸", folder: "KIDS COLLECTIONS" },
+  { name: "LEATHER GOODS", icon: "👜", folder: "LEATHER GOODS" },
+  { name: "MENS COLLECTIONS", icon: "👔", folder: "MENS COLLECTIONS" },
+  { name: "SAREE", icon: "🥻", folder: "SAREE" },
+  { name: "CHOCOLATES", icon: "🍫", folder: "chocolate" }
+];
+
+const THEMES = [
+  { file: "cho1.html", label: "Theme 1" },
+  { file: "cho2.html", label: "Theme 2" },
+  { file: "cho3.html", label: "Theme 3" },
+  { file: "cho4.html", label: "Theme 4" },
+  { file: "cho5.html", label: "Theme 5" }
+];
+
+const state = {
+  selectedCategory: null,
+  themeIndex: 0
+};
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
+
+const tplFrame = $("tplFrame");
+const frameLoader = $("frameLoader");
+let loadTimer = 0;
+
+/* ---------- render category buttons ---------- */
+function renderCategories(){
+  $("categoryGrid").innerHTML = CATEGORIES.map((cat, i) => `
+    <button type="button" class="cat-btn" style="--i:${i}" onclick="openCategory(${i})">
+      <div class="cat-left">
+        <div class="cat-ic">${cat.icon}</div>
+        <div class="cat-info">
+          <b>${esc(cat.name)}</b>
+          <span>5 live themes</span>
+        </div>
+      </div>
+      <span class="cat-arrow" aria-hidden="true">→</span>
+    </button>
+  `).join("");
+}
+renderCategories();
+
+/* ---------- view switching ---------- */
+function openCategory(catIdx){
+  state.selectedCategory = CATEGORIES[catIdx];
+  state.themeIndex = 0;
+  tplFrame.dataset.loadedKey = "";
+
+  $("activeCatBadge").innerHTML = `<span>${state.selectedCategory.icon}</span><span>${esc(state.selectedCategory.name)}</span>`;
+  $("view-categories").classList.remove("active");
+  $("view-themes").classList.add("active");
+  $("shell").classList.add("preview-mode");
+
+  renderTheme();
+  $("shell").scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
+
+function showCategories(){
+  clearTimeout(loadTimer);
+  $("view-themes").classList.remove("active");
+  $("view-categories").classList.add("active");
+  $("shell").classList.remove("preview-mode");
+  tplFrame.src = "about:blank";
+  tplFrame.dataset.loadedKey = "";
+}
+
+/* ---------- theme switching ---------- */
+function selectTheme(idx){
+  state.themeIndex = (idx + THEMES.length) % THEMES.length;
+  renderTheme();
+}
+
+function getThemeUrl(folder, file){
+  return `${REPO_BASE_URL}${encodeURIComponent(folder)}/${file}`;
+}
+
+function forceReloadFrame(){
+  tplFrame.dataset.loadedKey = "";
+  renderTheme();
+}
+
+tplFrame.addEventListener("load", () => {
+  clearTimeout(loadTimer);
+  frameLoader.classList.remove("show");
+});
+
+function renderTheme(){
+  if (!state.selectedCategory) return;
+  const idx = state.themeIndex;
+  const theme = THEMES[idx];
+  const folder = state.selectedCategory.folder;
+  const liveUrl = getThemeUrl(folder, theme.file);
+  const loadKey = `${folder}/${theme.file}`;
+
+  $("themeSwitcher").innerHTML = THEMES.map((item, i) => `
+    <button type="button" role="tab" aria-selected="${i === idx}" class="theme-pill ${i === idx ? "on" : ""}" onclick="selectTheme(${i})">
+      ${esc(item.label)}
+    </button>
+  `).join("");
+
+  if (tplFrame.dataset.loadedKey !== loadKey) {
+    clearTimeout(loadTimer);
+    $("loaderText").textContent = `Loading ${theme.label}…`;
+    $("loaderSub").textContent = `${state.selectedCategory.name} · ${theme.file}`;
+    frameLoader.classList.add("show");
+    tplFrame.src = "about:blank";
+    requestAnimationFrame(() => {
+      tplFrame.src = liveUrl;
+      tplFrame.dataset.loadedKey = loadKey;
+    });
+    loadTimer = setTimeout(() => {
+      $("loaderText").textContent = "Taking longer than expected or page not found";
+      $("loaderSub").textContent = `Check that ${folder}/${theme.file} is published.`;
+    }, 6000);
+  }
+}
+
+/* ---------- keyboard shortcuts ---------- */
+window.addEventListener("keydown", e => {
+  if (!$("view-themes").classList.contains("active")) return;
+  if (e.key === "Escape") showCategories();
+  if (e.key === "ArrowRight") selectTheme(state.themeIndex + 1);
+  if (e.key === "ArrowLeft") selectTheme(state.themeIndex - 1);
+});
+
+/* ---------- tactile ripple ---------- */
+document.addEventListener("pointerdown", e => {
+  const b = e.target.closest(".cat-btn, .theme-pill, .back-btn");
+  if (!b) return;
+  const r = b.getBoundingClientRect();
+  const d = Math.max(r.width, r.height) / 2.5;
+  const s = document.createElement("span");
+  s.className = "ripple";
+  s.style.cssText = `width:${d}px;height:${d}px;left:${e.clientX - r.left - d / 2}px;top:${e.clientY - r.top - d / 2}px`;
+  b.appendChild(s);
+  setTimeout(() => s.remove(), 620);
+});
+
+/* ---------- floating embers ---------- */
+(function(){
+  const c = $("spark"), x = c.getContext("2d");
+  let W, H, P = [];
+  const rs = () => { W = c.width = innerWidth; H = c.height = innerHeight; };
+  rs();
+  addEventListener("resize", rs);
+  for (let i = 0; i < 38; i++) {
+    P.push({ x: Math.random() * W, y: Math.random() * H, r: Math.random() * 2 + .6, v: Math.random() * .4 + .15, o: Math.random() * .5 + .2, p: Math.random() * 6 });
+  }
+  (function f(t){
+    x.clearRect(0, 0, W, H);
+    P.forEach(p => {
+      p.y -= p.v;
+      p.x += Math.sin(t / 1800 + p.p) * .3;
+      if (p.y < -10) { p.y = H + 10; p.x = Math.random() * W; }
+      x.beginPath();
+      x.fillStyle = `rgba(221,110,60,${p.o})`;
+      x.shadowColor = "#DD5117";
+      x.shadowBlur = 8;
+      x.arc(p.x, p.y, p.r, 0, 7);
+      x.fill();
+    });
+    requestAnimationFrame(f);
+  })(0);
+})();
+</script>
+</body>
+</html>
