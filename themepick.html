@@ -280,10 +280,6 @@ h1{font-size:clamp(1.7rem,4vw,2.35rem);font-weight:700;line-height:1.12;letter-s
 
 /* desktop / mobile preview toggle */
 .bar-right{display:flex;align-items:center;gap:10px}
-.theme-counter{
-  font-family:"JetBrains Mono",monospace;font-size:.75rem;color:var(--gold-soft);
-  padding:5px 10px;border-radius:8px;background:rgba(212,175,55,.1);border:1px solid rgba(212,175,55,.22);
-}
 .device-toggle{
   display:inline-flex;padding:3px;border-radius:10px;
   background:rgba(10,3,2,.75);border:1px solid rgba(212,175,55,.2);
@@ -427,7 +423,6 @@ h1{font-size:clamp(1.7rem,4vw,2.35rem);font-weight:700;line-height:1.12;letter-s
             <button type="button" class="device-btn on" id="btnDesktop" onclick="setViewportMode('desktop')">Desktop</button>
             <button type="button" class="device-btn" id="btnMobile" onclick="setViewportMode('mobile')">Mobile</button>
           </div>
-          <div class="theme-counter" id="themeCounter">01 / 05</div>
         </div>
       </div>
 
@@ -593,8 +588,6 @@ function renderTheme(){
   const folder = state.selectedCategory.folder;
   const liveUrl = getThemeUrl(folder, theme.file);
   const loadKey = `${folder}/${theme.file}`;
-
-  $("themeCounter").textContent = `0${idx + 1} / 0${THEMES.length}`;
 
   const switcher = $("themeSwitcher");
   const glider = $("tabGlider");
